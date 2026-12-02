@@ -69,11 +69,45 @@ body.ingame #sublinks{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2
 .dst td:last-child{width:55%}.bar{height:8px;background:linear-gradient(90deg,#7a2a2a,var(--yel));border-radius:4px}.sklist{margin:0;padding-left:1.2em}.sklist li{padding:3px 0}
 .ck{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:2px 10px 2px 0}.ck input{min-height:0;width:22px;height:22px}
 .grn{color:#6fdc6f;font-weight:bold}#log{max-height:520px}
+
+/* 戦闘専用画面 */
+#battle{cursor:pointer;user-select:none}
+#battle .brow{width:100%;border-collapse:collapse;background:#000;border:4px ridge #889;margin:6px 0;table-layout:fixed}
+#battle .brow td{border:2px solid #555;padding:6px 4px;text-align:center;vertical-align:top;width:33%}
+#battle .brow td.dead{opacity:.45;filter:grayscale(.7)}
+#battle .brow .sp{width:64px;height:64px}
+#battle .bnm{font-weight:bold;font-size:12px;line-height:1.2;overflow:hidden;word-break:break-all}
+#battle .bh{height:8px;background:#1a1a22;border:1px solid #666;border-radius:3px;margin:3px 2px 1px;overflow:hidden}
+#battle .bh i{display:block;height:100%;background:linear-gradient(90deg,#8a2020,var(--yel));border-radius:2px}
+#battle .bh.lo i{background:linear-gradient(90deg,#6a0000,#e05a5a)}
+#battle .bh.mp i{background:linear-gradient(90deg,#1a3a8a,#6ab0ff)}
+#battle .bst{display:inline-block;margin-top:2px;padding:0 5px;font-size:11px;background:#5a1a24;color:#f0c8c8;border-radius:3px}
+#blog{background:#08070c;border:3px solid var(--mag);border-radius:var(--r);padding:10px 12px;min-height:140px;max-height:260px;overflow:auto;line-height:1.8;font-size:15px;margin:8px 0}
+#blog .tmark{display:block;text-align:center;color:var(--yel);font-weight:bold;font-size:13px;border-top:1px dashed #5a4a2a;margin:8px 0 4px;padding-top:6px}
+#blog .btip{text-align:center;color:#888;font-size:12px;margin-top:8px}
+#bresult{text-align:center;border:3px solid var(--yel);background:#1a1408;padding:12px 10px;margin:10px 0;border-radius:var(--r);font-size:17px;line-height:1.8}
+#bresult.lose{border-color:var(--red);background:#1a0a0c}
+#bresult .btitle{font-size:22px;font-weight:bold;margin-bottom:4px}
+#btl-skip,#btl-back{width:100%;margin:6px 0 0}
+#battle.over #btl-back{margin-top:4px;min-height:40px}
+#battle #recruit{margin-top:8px}
+#battle.over #blog{max-height:88px;min-height:0;padding:6px 8px;font-size:14px}
+#battle.over .brow .sp{width:48px;height:48px}
+#battle.over .brow td{padding:3px 2px}
+#bresult{padding:8px 8px;margin:8px 0}
+#bresult .btitle{font-size:20px;margin-bottom:2px}
+body.inbattle #sublinks,body.inbattle footer{display:none!important}
+body.inbattle #app.wrap{padding:8px 12px}
+body.inbattle #menu{padding:2px}
+#battle.over #recruit{padding:6px 8px;margin:6px 0}
+#battle.over #recruit .sp{width:40px;height:40px}
+#battle.over #recruit .mainops button{min-height:40px}
+#bresult{padding:8px;margin:6px 0}
 </style></head><body>
 <div id="menu"><a href="#playroom" class="r">PLAYROOM</a><a href="#manual">PLAYMANUAL</a><a href="#bbs">BBS</a><a href="#haigohyo">配合表</a><a href="#zukanhyo">図鑑表</a><a href="#admin">管理モード</a><a href="#top">TOP</a>
-<div class="ttl">冥窟ノ血脈 <small>MEIKUTSU Ver2.1</small></div></div>
+<div class="ttl">冥窟ノ血脈 <small>MEIKUTSU Ver2.2</small></div></div>
 <div class="wrap" id="app"></div><div class="wrap" id="back"></div><nav id="sublinks"><a href="#manual">PLAYMANUAL</a><a href="#admin">管理モード</a><a href="#top">TOP</a><a href="#top" onclick="sessionStorage.removeItem('meikutsu_in')">ログアウト</a></nav>
-<footer><table class="cr"><tr><td>原作・製作</td><td>清掃員工房</td></tr><tr><td>ドット</td><td>カナタゲームズ</td></tr></table>MEIKUTSU Ver2.1 試作版<br>Copyright (C) 2026 清掃員工房 All Rights Reserved.</footer>
+<footer><table class="cr"><tr><td>原作・製作</td><td>清掃員工房</td></tr><tr><td>ドット</td><td>カナタゲームズ</td></tr></table>MEIKUTSU Ver2.2 試作版<br>Copyright (C) 2026 清掃員工房 All Rights Reserved.</footer>
 <script>
 const DEBUG=/debug=1/.test(location.search),CD=DEBUG?0:15000;
 // ===== データ定義 =====
@@ -824,26 +858,48 @@ function playroom(){if(need())return;const pt=S.party.map(id=>S.box.find(b=>b.ui
  $(`<div class="head">PLAYROOM ─ ${esc(S.name)} の牧場</div><div>現在 <span class="fl">&nbsp;地下${S.floor}階&nbsp;</span> 最深 <span class="red">${S.deep}</span>階 / <span class="yel">${S.gold}G</span></div>
  <div class="box"><b class="yel">パーティ</b><br>${pt.map(u=>`<div class="prow">${stat(u)} <button onclick="toBox(${u.uid})">外す</button></div>`).join("")}</div>
  <button id="explore" onclick="explore()">地下${S.floor}階を探索する</button> <span id="cd" class="red"></span> <div class="mainops"><button class="blue" onclick="location.hash='haigo'">配合所へ</button><button class="blue" id="go-hyo" onclick="location.hash='haigohyo'">配合表</button><button class="blue" id="go-zk" onclick="location.hash='zukanhyo'">図鑑表</button><button class="blue" id="go-bbs" onclick="location.hash='bbs'">BBS</button></div>
- <div id="log">${S.log||"探索するとここに戦闘ログが出ます。"}</div>${S.pend!=null?`<div class="box" id="recruit">${art(S.pend)} <b class="yel">${MON[S.pend].name}</b>が仲間になりたそうにしている！<br><small>選ばずに次の探索をすると見逃したことになります。</small><div class="mainops"><button class="blue" id="join" onclick="recruit(1)">仲間にする</button><button id="skip" onclick="recruit(0)">見逃す</button></div></div>`:""}
+ <div id="log">${S.log||"探索すると戦闘画面に切り替わります。終わると結果がここに残ります。"}</div>${S.pend!=null?`<div class="box" id="recruit">${art(S.pend)} <b class="yel">${MON[S.pend].name}</b>が仲間になりたそうにしている！<br><small>選ばずに次の探索をすると見逃したことになります。</small><div class="mainops"><button class="blue" id="join" onclick="recruit(1)">仲間にする</button><button id="skip" onclick="recruit(0)">見逃す</button></div></div>`:""}
  <div class="box"><b class="yel">牧場（控え）</b> ${S.box.length}体<br>${S.box.filter(b=>!S.party.includes(b.uid)).map(u=>`<div class="prow">${stat(u)} <button onclick="toParty(${u.uid})" ${S.party.length>=3?'disabled':''}>入れる</button></div>`).join("")||"なし"}</div>`);tick();}
 function toBox(id){if(S.party.length<=1)return alert("パーティは1体以上必要です");S.party=S.party.filter(x=>x!=id);save();playroom()}
 function toParty(id){if(S.party.length<3){S.party.push(id);save();playroom()}}
 let timer;function tick(){clearTimeout(timer);const b=document.getElementById("explore");if(!b)return;const r=remain();b.disabled=r>0;
  document.getElementById("cd").textContent=r>0?`あと${r}秒`:"探索OK!";if(r>0)timer=setTimeout(tick,500)}
 function rnd(n){return Math.floor(Math.random()*n)}
+function btlSnap(al,en){const p=u=>({mid:u.mid,name:u.name,hp:u.hp,mhp:u.mhp,mp:u.mp,mmp:u.mmp,st:u.st});return{al:al.map(p),en:en.map(p)}}
+let BT=null,btlTimer=null;
+function btlUnit(u,ally){const dead=u.hp<=0,hp=Math.max(0,u.hp),pct=u.mhp?Math.max(0,Math.round(100*hp/u.mhp)):0,mpct=u.mmp?Math.max(0,Math.round(100*Math.max(0,u.mp)/u.mmp)):0;
+ return `<td class="${dead?"dead":""}">${art(u.mid)}${u.st?`<div class="bst">${u.st}</div>`:""}<div class="bnm">${u.name}</div><div class="bh${pct<=25?" lo":""}"><i style="width:${pct}%"></i></div><small>HP ${hp}/${u.mhp}</small>${ally?`<div class="bh mp"><i style="width:${mpct}%"></i></div><small>MP ${Math.max(0,u.mp)}/${u.mmp}</small>`:""}</td>`}
+function btlLogHtml(){let h=BT.pre||"",n=0;for(const line of BT.lines){if(n>=BT.i)break;h+=/tmark/.test(line)?line:`<div>${line}</div>`;n++}return h}
+function renderBattle(){if(!BT)return;document.body.classList.add("inbattle");const sn=BT.snaps[Math.max(0,Math.min(BT.i,BT.snaps.length)-1)]||BT.snaps[0];
+ const en=`<table class="brow en"><tr>${sn.en.map(u=>btlUnit(u,0)).join("")}</tr></table>`;
+ const al=`<table class="brow al"><tr>${sn.al.map(u=>btlUnit(u,1)).join("")}</tr></table>`;
+ let res="";if(BT.done){const rr=(S.pend?BT.result.filter(x=>!/仲間になりたそう/.test(x)):BT.result).join("<br>");res=`<div id="bresult" class="${BT.win?"":"lose"}"><div class="btitle ${BT.win?"yel":"red"}">${BT.win?"勝利！":"全滅した…"}</div>${rr}</div>`+
+  (S.pend!=null?`<div class="box" id="recruit">${art(S.pend)} <b class="yel">${MON[S.pend].name}</b>が仲間になりたそうにしている！<br><small>選ばずに戻ると見逃したことになります。</small><div class="mainops"><button class="blue" id="join" onclick="event.stopPropagation();recruit(1)">仲間にする</button><button id="skip" onclick="event.stopPropagation();recruit(0)">見逃す</button></div></div>`:"")+
+  `<button class="blue" id="btl-back" onclick="event.stopPropagation();btlBack()">探索に戻る</button>`}
+ else res=`<button id="btl-skip" onclick="event.stopPropagation();btlSkip()">結果まで飛ばす</button>`;
+ $(`<div class="head">戦闘 ─ 地下${BT.f}階</div><div class="box${BT.done?" over":""}" id="battle" onclick="btlTap(event)">${en}<div id="blog">${btlLogHtml()}${BT.done?"":'<div class="btip">タップで早送り</div>'}</div>${al}${res}</div>`);
+ const bl=document.getElementById("blog");if(bl)bl.scrollTop=bl.scrollHeight}
+function showBattle(bt){BT=bt;clearTimeout(btlTimer);renderBattle();btlTimer=setTimeout(btlPlay,450)}
+function btlPlay(){if(!BT||BT.done)return;BT.i=Math.min(BT.lines.length,BT.i+2);renderBattle();if(BT.i>=BT.lines.length)btlTimer=setTimeout(btlFinish,350);else btlTimer=setTimeout(btlPlay,450)}
+function btlTap(e){if(!BT||BT.done)return;if(e&&e.target&&e.target.closest&&e.target.closest("button,a,input,label"))return;BT.i=Math.min(BT.lines.length,BT.i+6);renderBattle();clearTimeout(btlTimer);if(BT.i>=BT.lines.length)btlFinish();else btlTimer=setTimeout(btlPlay,250)}
+function btlSkip(){if(!BT)return;clearTimeout(btlTimer);BT.i=BT.lines.length;btlFinish()}
+function btlFinish(){if(!BT)return;clearTimeout(btlTimer);BT.done=1;BT.i=BT.lines.length;renderBattle()}
+function btlBack(){clearTimeout(btlTimer);BT=null;document.body.classList.remove("inbattle");playroom()}
 function explore(){if(remain()>0)return;let pre="";if(S.pend!=null){pre=`<span style="color:#999">（${MON[S.pend].name}は去っていった…）</span><br>`;S.pend=null;}const f=S.floor,pt=S.party.map(id=>S.box.find(b=>b.uid==id));
  const tierMax=Math.min(3,Math.floor(f/6)),ne=1+rnd(Math.min(3,1+Math.floor(f/3)));
  const pool=enemyPool(f),sc=floorScale(f),en=[];for(let i=0;i<ne;i++){const m=pool[rnd(pool.length)];en.push(bat(m.id,Math.min(m.maxLv,1+Math.floor(f*0.3)),0,m.skills,1,0.8*sc,sc))}
 en.forEach(e=>{if(e.mid!=null&&!S.seen.includes(e.mid))S.seen.push(e.mid)});
- const al=pt.map(u=>bat(u.mid,u.lv,u.cnt,u.sk,0,1,1,maxLvU(u)));let L=[`<span class="yel">≪地下${f}階≫</span> ${en.map(e=>e.name).join("・")} があらわれた！`];
- battle(al,en,L);
- const win=en.every(e=>e.hp<=0)&&al.some(a=>a.hp>0);
- if(win){const ex=Math.round(5*f*ne+5),g=Math.round(8*f*ne+rnd(10));S.gold+=g;L.push(`<span class="yel">勝利！ ${g}Gと経験値${ex}を手に入れた</span>`);
-  pt.forEach(u=>{u.exp+=ex;while(u.exp>=u.lv*12&&u.lv<maxLvU(u)){u.exp-=u.lv*12;u.lv++;L.push(`<span class="yel">${nm(u)}はLv${u.lv}に上がった！</span>`)}if(u.lv>=maxLvU(u))u.exp=0});
-  if(Math.random()<(DEBUG?0.6:0.3)){const e=en[rnd(en.length)];S.pend=e.mid;L.push(`<span class="red">${e.name}が起き上がり、仲間になりたそうにこちらを見ている…</span>`)}
+ const al=pt.map(u=>bat(u.mid,u.lv,u.cnt,u.sk,0,1,1,maxLvU(u)));al.forEach(u=>u.mmp=u.mp);en.forEach(u=>u.mmp=u.mp);
+ let L=[`<span class="yel">≪地下${f}階≫</span> ${en.map(e=>e.name).join("・")} があらわれた！`];
+ const snaps=[btlSnap(al,en)];const _p=L.push.bind(L);L.push=function(...xs){for(const x of xs){_p(x);snaps.push(btlSnap(al,en))}return L.length};
+ battle(al,en,L);L.push=_p;const combat=L.slice();
+ const win=en.every(e=>e.hp<=0)&&al.some(a=>a.hp>0);const result=[];
+ if(win){const ex=Math.round(5*f*ne+5),g=Math.round(8*f*ne+rnd(10));S.gold+=g;const rw=`<span class="yel">勝利！ ${g}Gと経験値${ex}を手に入れた</span>`;L.push(rw);result.push(`<span class="yel">${g}Gと経験値${ex}を手に入れた</span>`);
+  pt.forEach(u=>{u.exp+=ex;while(u.exp>=u.lv*12&&u.lv<maxLvU(u)){u.exp-=u.lv*12;u.lv++;const lv=`<span class="yel">${nm(u)}はLv${u.lv}に上がった！</span>`;L.push(lv);result.push(lv)}if(u.lv>=maxLvU(u))u.exp=0});
+  if(Math.random()<(DEBUG?0.6:0.3)){const e=en[rnd(en.length)];S.pend=e.mid;const rc=`<span class="red">${e.name}が起き上がり、仲間になりたそうにこちらを見ている…</span>`;L.push(rc);result.push(rc)}
   S.floor++;S.deep=Math.max(S.deep,S.floor-1);}
- else{S.floor=Math.max(1,S.floor-2);L.push(`<span class="red">全滅した…地下${S.floor}階まで逃げ帰った</span>`)}
- S.last=Date.now();S.log=pre+L.join("<br>");save();playroom();}
+ else{S.floor=Math.max(1,S.floor-2);const lo=`<span class="red">全滅した…地下${S.floor}階まで逃げ帰った</span>`;L.push(lo);result.push(`<span class="red">地下${S.floor}階まで逃げ帰った</span>`)}
+ S.last=Date.now();S.log=pre+L.join("<br>");save();showBattle({f,pre,lines:combat,snaps,result,win,i:1,done:0});}
 function bat(mid,lv,cnt,sk,side,hm,sm=1,mx){const c=calc(mid,lv,cnt,mx);return{mid,name:MON[mid].name,side,lv,mhp:Math.round(c.hp*hm),hp:Math.round(c.hp*hm),mp:c.mp,atk:Math.round(c.atk*sm),def:Math.round(c.def*sm),spd:c.spd,wis:Math.round(c.wis*sm),sk:sk.filter(k=>SKILLS[k]),st:null,ba:1,bd:1,res:MON[mid].res}}
 const RM={弱:1.5,耐:0.5,無:0};
 function nmS(c){return c.side?`<span class="red">${c.name}</span>`:`<b>${c.name}</b>`}
@@ -875,7 +931,7 @@ function act(c,mine,foes,L){const us=c.sk.map(k=>[k,SKILLS[k]]).filter(([k,s])=>
  const bf=f("buff")||f("debuff");if(bf&&!c.buffed&&Math.random()<0.3){c.buffed=1;return useSkill(c,bf[0],mine,foes,L)}
  const at=us.filter(([k,s])=>["atk","breath","phys"].includes(s.type));if(at.length&&Math.random()<0.55){at.sort((x,y)=>skScore(y[1])-skScore(x[1]));return useSkill(c,(Math.random()<0.5?at[0]:at[rnd(at.length)])[0],mine,foes,L)}
  const t=fo[rnd(fo.length)];const cr=Math.random()<1/24;L.push(`${nmS(c)}の攻撃！${cr?'<span class="yel">会心の一撃！</span>':''}`);hit(c,t,cr?c.atk*c.ba:phys(c,t,1),L)}
-function battle(al,en,L){for(let turn=1;turn<=20;turn++){const all=[...al,...en].filter(x=>x.hp>0).sort((a,b)=>b.spd-a.spd+rnd(5)-2);
+function battle(al,en,L){for(let turn=1;turn<=20;turn++){L.push(`<span class="tmark">── ターン${turn} ──</span>`);const all=[...al,...en].filter(x=>x.hp>0).sort((a,b)=>b.spd-a.spd+rnd(5)-2);
  for(const c of all){if(c.hp<=0)continue;const mine=c.side?en:al,foes=c.side?al:en;if(!foes.some(x=>x.hp>0))break;
   if(c.st=="眠り"){if(Math.random()<0.35){c.st=null;L.push(`${nmS(c)}は目を覚ました！`)}else{L.push(`${nmS(c)}は<span class="yel">眠っている</span>…`);continue}}
   if(c.st=="混乱"){if(Math.random()<0.3){c.st=null;L.push(`${nmS(c)}は正気に戻った！`)}else{const o=[...al,...en].filter(x=>x.hp>0&&x!=c),t=o[rnd(o.length)];L.push(`${nmS(c)}は<span class="yel">混乱している</span>！ ${t.name}を攻撃！`);hit(c,t,phys(c,t,1),L);continue}}
@@ -883,7 +939,7 @@ function battle(al,en,L){for(let turn=1;turn<=20;turn++){const all=[...al,...en]
   act(c,mine,foes,L)}
  for(const c of [...al,...en])if(c.hp>0&&c.st=="毒"){const d=Math.max(1,Math.round(c.mhp/12));c.hp-=d;L.push(`${nmS(c)}は<span class="yel">毒</span>で<span class="red">${d}</span>のダメージ`+(c.hp<=0?` ─ 倒れた！`:""))}
  if(!al.some(a=>a.hp>0)||!en.some(e=>e.hp>0))break}return L}
-function recruit(ok){if(S.pend==null)return;const mid=S.pend;S.pend=null;let msg;
+function recruit(ok){if(S.pend==null)return;const mid=S.pend;S.pend=null;document.body.classList.remove("inbattle");BT=null;let msg;
  if(ok){const nu=mk(mid);S.box.push(nu);if(!S.found.includes(mid))S.found.push(mid);const p=S.party.length<3;if(p)S.party.push(nu.uid);msg=`<span class="yel">${MON[mid].name}が仲間になった！（${p?"パーティ":"牧場"}へ）</span>`}
  else msg=`<span style="color:#999">${MON[mid].name}を見逃した。</span>`;S.log+="<br>"+msg;save();playroom();}
 const BREED_LV=10;let sel=[],inh=null,bmsg="";function childMx(a,b){return a.lv+b.lv}function inhInfo(){const[a,b]=sel.map(id=>S.box.find(x=>x.uid==id)),c=crossRule(a,b),inn=MON[c].skills,pool=[...new Set([...a.sk,...b.sk].map(skK))].filter(k=>SKILLS[k]&&!inn.includes(k)),pr=pruneSk([...inn,...pool]);
@@ -935,8 +991,8 @@ function zkDetail(id){const m=MON[id];if(!S||!S.found.includes(id))return;const 
  <p class="yel">スキル</p><ul class="splist">${sk}</ul>
  <p class="yel">配合のヒント</p><ul class="splist">${m.rare?sp:m.wild?'<li>野生でのみ仲間になる。出現階を探索しよう。</li>':`<li>${LINES[m.line][0]}系の子が生まれる組み合わせ（例）：${mixes.map(x=>x.split("×").map(i=>LINES[i][0]).join("×")).join("、")}</li><li>親の★が高いほど高ランクの子が生まれやすい。</li>`}${!m.rare&&sp?sp:""}</ul>
  <button class="blue" onclick="document.getElementById('detail').remove()">閉じる</button></div></div>`;document.body.appendChild(d)}
-function manual(){$(`<div class="head">PLAYMANUAL</div><div class="box">1. <span class="yel">NEWGAME</span>で名前を決め、相棒を1体もらいます。<br>2. <span class="yel">PLAYROOM</span>で地下を1階ずつ探索。戦闘は自動です。探索は<span class="red">15秒</span>に1回。<br>3. モンスターはHP・MP・攻撃力・守備力・素早さ・賢さの6能力と、成長タイプ（早熟/普通/晩成）、最大Lv、スキルを持ちます。戦闘ではMPを使ってスキルを自動で使い分けます（毒・眠り・混乱あり）。モンスターをタップすると詳細が見られます。<br>3b. 勝つと経験値とゴールド。ときどき敵が仲間になります（パーティは3体まで、残りは牧場）。<br>4. 負けると<span class="red">2階</span>戻されます。<br>5. <span class="yel">配合所</span>で2体を掛け合わせると新しいモンスターが誕生。子の系統は「血統」（1体目）の系統。親は2体とも<span class="red">Lv10以上</span>が必要で、子の最大Lvは<span class="yel">親2体の配合時のLvの合計</span>になります（最大Lv・能力に上限なし）。配合回数が多いほど強く育ちます。<br>6. 特定の組み合わせでは特殊配合が起こります。<span class="yel">配合表</span>で確認しよう。<br>7. 技は「対象／属性／威力／MP」の定型表示。配合で同系統の<span class="yel">上位</span>の技を引き継ぐと下位は自動で消えます（固有の技は消えません）。技は最大6個。</div>`)}
-function route(){clearTimeout(timer);load();const h=location.hash.slice(1)||"top";
+function manual(){$(`<div class="head">PLAYMANUAL</div><div class="box">1. <span class="yel">NEWGAME</span>で名前を決め、相棒を1体もらいます。<br>2. <span class="yel">PLAYROOM</span>で地下を1階ずつ探索。戦闘は専用画面で自動進行し、タップで早送りできます。探索は<span class="red">15秒</span>に1回。<br>3. モンスターはHP・MP・攻撃力・守備力・素早さ・賢さの6能力と、成長タイプ（早熟/普通/晩成）、最大Lv、スキルを持ちます。戦闘ではMPを使ってスキルを自動で使い分けます（毒・眠り・混乱あり）。モンスターをタップすると詳細が見られます。<br>3b. 勝つと経験値とゴールド。ときどき敵が仲間になります（パーティは3体まで、残りは牧場）。<br>4. 負けると<span class="red">2階</span>戻されます。<br>5. <span class="yel">配合所</span>で2体を掛け合わせると新しいモンスターが誕生。子の系統は「血統」（1体目）の系統。親は2体とも<span class="red">Lv10以上</span>が必要で、子の最大Lvは<span class="yel">親2体の配合時のLvの合計</span>になります（最大Lv・能力に上限なし）。配合回数が多いほど強く育ちます。<br>6. 特定の組み合わせでは特殊配合が起こります。<span class="yel">配合表</span>で確認しよう。<br>7. 技は「対象／属性／威力／MP」の定型表示。配合で同系統の<span class="yel">上位</span>の技を引き継ぐと下位は自動で消えます（固有の技は消えません）。技は最大6個。</div>`)}
+function route(){clearTimeout(timer);clearTimeout(btlTimer);BT=null;document.body.classList.remove("inbattle");load();const h=location.hash.slice(1)||"top";
  const inG=!!S&&!["top","new"].includes(h);document.body.classList.toggle("ingame",inG);
  document.getElementById("back").innerHTML=inG&&["haigohyo","zukanhyo","bbs","manual","haigo","admin"].includes(h)?`<button id="backpr" class="blue" onclick="location.hash='playroom'">◀ PLAYROOMに戻る</button>`:"";
  ({top:topPage,new:newg,playroom,haigo,haigohyo:hyo,zukanhyo:zkh,manual,bbs:()=>$(`<div class="head">BBS</div><div class="box red">只今準備中です。</div>`),admin:()=>$(`<div class="head">管理モード</div><div class="box red">管理者専用です（準備中）。</div>`)}[h]||topPage)();scrollTo(0,0)}
