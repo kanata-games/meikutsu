@@ -58,7 +58,7 @@ button{background:#15121c;border-color:#6a5530}button.blue{background:#4a1620;bo
 .sp{background:radial-gradient(circle,#2a2438 0,transparent 70%)}.ttl{border-color:var(--mag);color:#f0e6d0}footer{color:#a05050}
 #sublinks{display:none}
 body.ingame #menu a{display:none}body.ingame #menu{position:static;padding:4px;border-bottom-width:2px}body.ingame .ttl{font-size:15px;padding:2px 10px;margin:0 auto}
-.zktabs button{padding:2px 6px;font-size:12px;min-width:0}.zkwrap{overflow-x:auto}.zktbl{width:100%;border-collapse:collapse;font-size:12px}.zktbl th{background:#2a1420;color:#e8c070;border:1px solid #5a4030;padding:3px}.zktbl td{border:1px solid #3a2c2c;padding:2px 3px;text-align:center;vertical-align:middle}.zktbl tr.zk-got{cursor:pointer;background:#1a1420}.zktbl tr.zk-seen{background:#121018;color:#aaa}.zktbl tr.zk-un{background:#0a0a0e;color:#666}.zsp{width:40px;height:40px;image-rendering:pixelated}.zsp.sil{filter:brightness(0) drop-shadow(0 0 1px #556)}.zsp.dim{filter:grayscale(1) brightness(.6)}.grn{color:#7c7}.gry{color:#888}.zkbar{height:8px;background:#222;border:1px solid #555;margin-top:4px}.zkbar i{display:block;height:100%;background:linear-gradient(90deg,#a33,#e8c070)}.zkst{display:flex;align-items:center;gap:4px;font-size:12px}.zkst span{width:24px}.zkst i{height:8px;background:#c84;display:block}.zkst small{margin-left:4px}.card.lowlv{opacity:.55}.mainops{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mainops button{flex:1 1 22%;margin:0;padding-left:2px;padding-right:2px}
+.zktabs button{padding:2px 6px;font-size:12px;min-width:0}.zkwrap{overflow-x:auto}.zktbl{width:100%;border-collapse:collapse;font-size:12px}.zktbl th{background:#2a1420;color:#e8c070;border:1px solid #5a4030;padding:3px}.zktbl td{border:1px solid #3a2c2c;padding:2px 3px;text-align:center;vertical-align:middle}.zktbl tr.zk-got{cursor:pointer;background:#1a1420}.zktbl tr.zk-seen{background:#121018;color:#aaa}.zktbl tr.zk-un{background:#0a0a0e;color:#666}.zsp{width:40px;height:40px;image-rendering:pixelated}.zsp.sil{filter:brightness(0) drop-shadow(0 0 1px #556)}.zsp.dim{filter:grayscale(1) brightness(.6)}.grn{color:#7c7}.gry{color:#888}.zkbar{height:8px;background:#222;border:1px solid #555;margin-top:4px}.zkbar i{display:block;height:100%;background:linear-gradient(90deg,#a33,#e8c070)}.zkst{display:flex;align-items:center;gap:4px;font-size:12px}.zkst span{width:24px}.zkst i{height:8px;background:#c84;display:block}.zkst small{margin-left:4px}.card.lowlv{opacity:.55}.ckr{display:flex;align-items:flex-start;width:100%;margin:2px 0;padding:4px 0;border-bottom:1px solid #2a2230}.ckr input{margin-top:4px;flex:none}.ckr.wk{opacity:.55}.bd{font-size:11px;padding:1px 5px;border-radius:3px;margin-left:6px}.bd.new{background:#2a5a3a;color:#cfe}.bd.up{background:#7a5a10;color:#ffe9a0}.bd.wk{background:#444;color:#bbb}.skl{padding:2px 0}.inn{margin:4px 0 6px;padding:4px 6px;background:#14101c;border-radius:4px}.mainops{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.mainops button{flex:1 1 22%;margin:0;padding-left:2px;padding-right:2px}
 #back button{width:100%;margin:0}
 body.ingame #sublinks{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 4px;max-width:1000px;margin:auto;padding:6px 10px}
 #sublinks a{color:#a89a80;font-size:13px;text-decoration:underline;padding:12px 8px;min-height:44px;display:inline-flex;align-items:center}
@@ -71,9 +71,9 @@ body.ingame #sublinks{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2
 .grn{color:#6fdc6f;font-weight:bold}#log{max-height:520px}
 </style></head><body>
 <div id="menu"><a href="#playroom" class="r">PLAYROOM</a><a href="#manual">PLAYMANUAL</a><a href="#bbs">BBS</a><a href="#haigohyo">配合表</a><a href="#zukanhyo">図鑑表</a><a href="#admin">管理モード</a><a href="#top">TOP</a>
-<div class="ttl">冥窟ノ血脈 <small>MEIKUTSU Ver1.8</small></div></div>
+<div class="ttl">冥窟ノ血脈 <small>MEIKUTSU Ver1.9</small></div></div>
 <div class="wrap" id="app"></div><div class="wrap" id="back"></div><nav id="sublinks"><a href="#manual">PLAYMANUAL</a><a href="#admin">管理モード</a><a href="#top">TOP</a><a href="#top" onclick="sessionStorage.removeItem('meikutsu_in')">ログアウト</a></nav>
-<footer><table class="cr"><tr><td>原作・製作</td><td>清掃員工房</td></tr><tr><td>ドット</td><td>カナタゲームズ</td></tr></table>MEIKUTSU Ver1.8 試作版<br>Copyright (C) 2026 清掃員工房 All Rights Reserved.</footer>
+<footer><table class="cr"><tr><td>原作・製作</td><td>清掃員工房</td></tr><tr><td>ドット</td><td>カナタゲームズ</td></tr></table>MEIKUTSU Ver1.9 試作版<br>Copyright (C) 2026 清掃員工房 All Rights Reserved.</footer>
 <script>
 const DEBUG=/debug=1/.test(location.search),CD=DEBUG?0:15000;
 // ===== データ定義 =====
@@ -286,13 +286,10 @@ const SKILLS={
  madowashi:{name:"マドワシノハネ",mp:5,type:"status",st:"混乱",rate:0.35,all:1,desc:"敵全体を混乱させる"},
  toge:{name:"トゲツブテ",mp:3,type:"phys",pow:0.6,all:1,desc:"背の棘を飛ばし敵全体を攻撃"},
  kubikari:{name:"クビカリ",mp:8,type:"phys",pow:2.2,desc:"処刑の大斧で敵1体に大ダメージ"},
- kusareya:{name:"クサレヤ",mp:3,type:"phys",pow:1.2,st:"毒",rate:0.4,desc:"腐った矢。攻撃＋ときどき毒"},
  jagan:{name:"ジャガンノニラミ",mp:4,type:"status",st:"混乱",rate:0.6,desc:"無数の目でにらみ敵1体を混乱"},
  haoto:{name:"ハオトノウナリ",mp:5,type:"status",st:"眠り",rate:0.3,all:1,desc:"不気味な羽音で敵全体を眠らせる"},
  zanka:{name:"ザンカノホムラ",mp:5,type:"breath",el:"火",pow:18,all:1,desc:"殻の奥の炎を吐き敵全体に火ダメージ"},
- honetsukami:{name:"ホネツカミ",mp:3,type:"phys",pow:1.5,desc:"鉤爪でつかみかかる"},
  sakebi:{name:"サケビゴエ",mp:4,type:"status",st:"眠り",rate:0.35,all:1,desc:"根の叫びで敵全体を眠らせる"},
- doroshibuki:{name:"ドロシブキ",mp:4,type:"breath",el:"毒",pow:10,all:1,st:"毒",rate:0.25,desc:"黒い泥を浴びせる。ときどき毒"},
  ikazuchi:{name:"イカヅチノヤ",mp:4,type:"atk",el:"雷",pow:18,desc:"雷の矢で敵1体に雷ダメージ"},
  aobi:{name:"アオビノイヤシ",mp:3,type:"heal",pow:36,desc:"青い灯で味方1体を大きく回復"},
  hikari:{name:"ヒカリノツブテ",mp:4,type:"atk",el:"光",pow:18,desc:"光の礫で敵1体に光ダメージ"},
@@ -312,19 +309,15 @@ const SKILLS={
  harinoame:{name:"ハリノアメ",mp:12,type:"atk",el:"闇",pow:38,all:1,desc:"時計の針を降らせ敵全体に闇ダメージ"},
  noroiuchi:{name:"ノロイウチ",mp:5,type:"atk",el:"闇",pow:24,st:"混乱",rate:0.3,desc:"呪いの釘。闇ダメージ＋ときどき混乱"},
  sanbanme:{name:"サンバンメノコエ",mp:5,type:"status",st:"混乱",rate:0.35,all:1,desc:"どこからか呼ぶ声で敵全体を混乱"},
- yaburebi:{name:"ヤブレビ",mp:2,type:"atk",el:"火",pow:14,desc:"破れ目から火を吹き敵1体に火ダメージ"},
  bakashi:{name:"バカシ",mp:3,type:"status",st:"混乱",rate:0.5,desc:"化かして敵1体を混乱させる"},
  yugeiyashi:{name:"ユゲノイヤシ",mp:5,type:"healall",pow:18,desc:"渋茶の湯気で味方全体を回復"},
  atsuatsu:{name:"アツアツシブキ",mp:3,type:"breath",el:"火",pow:10,all:1,desc:"熱いお茶を浴びせ敵全体に火ダメージ"},
- kitsunebi:{name:"キツネビ",mp:3,type:"atk",el:"火",pow:16,desc:"狐火で敵1体に火ダメージ"},
  jintai:{name:"ジンタイバラシ",mp:3,type:"phys",pow:1.3,st:"混乱",rate:0.25,desc:"臓器を投げつける＋ときどき混乱"},
  kusarifunsai:{name:"クサリフンサイ",mp:8,type:"phys",pow:0.9,all:1,desc:"鎖を振り回し敵全体を打ち砕く"},
  oninoikari:{name:"オニノイカリ",mp:4,type:"buff",stat:"atk",mul:1.6,desc:"怒りで自分の攻撃力を大きく上げる"},
  kyuubigouka:{name:"キュウビノゴウカ",mp:14,type:"atk",el:"火",pow:44,all:1,desc:"九つの尾の業火で敵全体を焼く"},
- dokuhoushi:{name:"ドクホウシ",mp:3,type:"status",st:"毒",rate:0.4,all:1,desc:"毒の胞子をまき敵全体を毒に"},
  izanaibi:{name:"イザナイビ",mp:4,type:"status",st:"魅了",rate:0.4,desc:"骨の灯で誘い敵1体を魅了"},
  senjuuchi:{name:"センジュウチ",mp:6,type:"phys",pow:0.45,hits:4,desc:"無数の腕で敵1体を4回打つ"},
- kagebashiri:{name:"カゲバシリ",mp:5,type:"phys",pow:1.7,desc:"影から影へ走り抜け噛み裂く"},
  ekibyou:{name:"エキビョウノケムリ",mp:5,type:"status",st:"毒",rate:0.55,all:1,desc:"疫病の煙で敵全体を毒に"},
  youtetsu:{name:"ヨウテツナグリ",mp:6,type:"phys",pow:2.0,desc:"熔けた鉄の拳で殴りつける"},
  datennotsurugi:{name:"ダテンノツルギ",mp:9,type:"phys",pow:2.3,desc:"堕ちた聖剣で敵1体を斬る"},
@@ -332,20 +325,16 @@ const SKILLS={
  hikkaki:{name:"ヒッカキ",mp:1,type:"phys",pow:1.2,desc:"爪でひっかく"},
  tooboe:{name:"トオボエ",mp:4,type:"buff",stat:"atk",mul:1.3,all:1,desc:"遠吠えで味方全体の攻撃力を上げる"},
  hanekan:{name:"ハネヒツギオトシ",mp:3,type:"phys",pow:1.5,desc:"跳ね上がって棺ごとのしかかる"},
- jusomanazashi:{name:"ジュソノマナザシ",mp:3,type:"status",st:"混乱",rate:0.45,desc:"呪いの視線で敵1体を混乱"},
  fuujinojumon:{name:"フウジノジュモン",mp:3,type:"debuff",stat:"atk",mul:0.6,desc:"封じの呪文で敵1体の攻撃力を下げる"},
  hainoiki:{name:"ハイノイキ",mp:4,type:"breath",el:"火",pow:14,all:1,desc:"灰まじりの熱い息。敵全体に火ダメージ"},
  numanoiki:{name:"ヌマノイキ",mp:3,type:"breath",el:"毒",pow:8,all:1,st:"毒",rate:0.3,desc:"沼の瘴気を吐く。ときどき毒"},
  suminokiri:{name:"スミノキリ",mp:4,type:"status",st:"混乱",rate:0.3,all:1,desc:"墨の霧で敵全体を混乱"},
  shimonotsubute:{name:"シモノツブテ",mp:3,type:"atk",el:"氷",pow:14,desc:"霜の礫で敵1体に氷ダメージ"},
  tokikizami:{name:"トキキザミ",mp:4,type:"phys",pow:0.5,hits:3,desc:"歯車の脚で3回刻む"},
- kasamawashi:{name:"カサマワシ",mp:3,type:"phys",pow:0.6,all:1,desc:"破れ傘を回して敵全体を打つ"},
- kusaritosshin:{name:"クサリトッシン",mp:4,type:"phys",pow:1.6,desc:"鎖を鳴らして突進する"},
  ibushi:{name:"イブシノケムリ",mp:5,type:"status",st:"眠り",rate:0.3,all:1,desc:"燻した煙で敵全体を眠らせる"},
  ikarinage:{name:"イカリナゲ",mp:5,type:"phys",pow:1.8,desc:"錆びた錨を投げつける"},
  shienyari:{name:"シエンノヤリ",mp:7,type:"phys",pow:1.9,desc:"紫の炎をまとった槍で貫く"},
  temaneki:{name:"テマネキ",mp:4,type:"status",st:"魅了",rate:0.5,desc:"鏡の中から手招きし敵1体を魅了"},
- jushou:{name:"ジュショウノネ",mp:6,type:"status",st:"混乱",rate:0.35,all:1,desc:"呪いの鐘の音で敵全体を混乱"},
  kamagari:{name:"カマガリ",mp:5,type:"phys",pow:0.9,hits:2,desc:"祈りの鎌で2回切り裂く"},
  kamaitachi:{name:"カマイタチ",mp:4,type:"phys",pow:0.7,all:1,desc:"鎌風で敵全体を切り裂く"},
  fushoku:{name:"フショクノイキ",mp:7,type:"breath",el:"毒",pow:22,all:1,st:"毒",rate:0.3,desc:"腐食の息。敵全体＋ときどき毒"},
@@ -369,7 +358,6 @@ const SKILLS={
  kamennome:{name:"カメンノメ",mp:4,type:"debuff",stat:"atk",mul:0.7,desc:"仮面の目でにらみ敵の攻撃力を下げる"},
  hinokotsuibami:{name:"ヒノコツイバミ",mp:5,type:"phys",pow:1.6,desc:"火の粉をまとってついばむ"},
  kurobara:{name:"クロバラノトゲ",mp:5,type:"phys",pow:0.6,all:1,st:"毒",rate:0.25,desc:"黒い棘を飛ばす。敵全体＋ときどき毒"},
- tarunami:{name:"タールナミ",mp:6,type:"debuff",stat:"def",mul:0.6,desc:"粘る黒油で敵1体の守備力を下げる"},
  wakareuta:{name:"ワカレノウタ",mp:9,type:"atk",el:"闇",pow:30,all:1,desc:"別れの歌で敵全体に闇ダメージ"},
  yotsuude:{name:"ヨツウデナグリ",mp:5,type:"phys",pow:0.7,hits:3,desc:"4本の腕で3回殴る"},
  arashi:{name:"アラシ",mp:8,type:"atk",el:"雷",pow:26,all:1,desc:"嵐を呼び敵全体に雷ダメージ"},
@@ -398,12 +386,12 @@ const SKILLS={
  ukikubi:{name:"ウキクビノホノオ",mp:6,type:"atk",el:"火",pow:22,desc:"宙を舞う首が炎を吐く"},
  tanukibayashi:{name:"タヌキバヤシ",mp:4,type:"status",st:"混乱",rate:0.35,all:1,desc:"腹鼓で敵全体を混乱させる"},
  itoshibari:{name:"イトシバリ",mp:10,type:"status",st:"魅了",rate:0.4,all:1,desc:"妖しい糸で敵全体を魅了"},
- gunreinonaki:{name:"グンレイノナキ",mp:8,type:"atk",el:"闇",pow:24,all:1,st:"混乱",rate:0.25,desc:"敵全体に闇ダメージ。ときどき混乱。威力中／MP8"},
- oubachinohari:{name:"オウバチノハリ",mp:6,type:"phys",pow:0.9,hits:2,st:"毒",rate:0.3,desc:"敵1体を2回刺す。ときどき毒。威力中／MP6"},
- kokeki:{name:"コケノイキ",mp:7,type:"breath",el:"毒",pow:20,all:1,st:"毒",rate:0.3,desc:"敵全体に毒の息。ときどき毒。威力中／MP7"},
- yomanokaze:{name:"ヨマノカゼ",mp:8,type:"atk",el:"闇",pow:28,all:1,desc:"敵全体に闇ダメージ。威力中／MP8"},
- onimenaginata:{name:"オニメナギナタ",mp:7,type:"phys",pow:2.0,desc:"敵1体を薙刀で斬る。威力大／MP7"},
- yomikonohi:{name:"ヨミコノヒ",mp:8,type:"atk",el:"火",pow:30,all:1,desc:"敵全体に火ダメージ。威力中／MP8"},
+ gunreinonaki:{name:"グンレイノナキ",mp:8,type:"atk",el:"闇",pow:24,all:1,st:"混乱",rate:0.25,desc:"泣き面の群れが嘆き、闇が広がる"},
+ oubachinohari:{name:"オウバチノハリ",mp:6,type:"phys",pow:0.9,hits:2,st:"毒",rate:0.3,desc:"女王蜂の毒針で素早く刺す"},
+ kokeki:{name:"コケノイキ",mp:7,type:"breath",el:"毒",pow:20,all:1,st:"毒",rate:0.3,desc:"苔むした地竜が毒の息を吐く"},
+ yomanokaze:{name:"ヨマノカゼ",mp:8,type:"atk",el:"闇",pow:28,all:1,desc:"夜魔の翼が闇の風を巻き起こす"},
+ onimenaginata:{name:"オニメナギナタ",mp:7,type:"phys",pow:2.0,desc:"鬼面の女が薙刀を振り抜く"},
+ yomikonohi:{name:"ヨミコノヒ",mp:8,type:"atk",el:"火",pow:30,all:1,desc:"夜巫女が狐火の灯を一斉に放つ"},
  dokugiri:{name:"ドクギリ",mp:4,type:"status",st:"毒",rate:0.5,all:1,desc:"毒の霧で敵全体を毒に"}
 };
 const MONSTERS=[
@@ -630,7 +618,40 @@ const ZW=[6,3,1],ZONE_END=501;
 const STARTERS=["ヤミネズミ","コツワラベ","ハリツギ"];
 // ===== ここまでデータ =====
 const ST=["hp","mp","atk","def","spd","wis"],STN={hp:"HP",mp:"MP",atk:"攻撃力",def:"守備力",spd:"素早さ",wis:"賢さ"},SKMAX=6;
-const MON=MONSTERS.map((r,id)=>{const m={id,name:r[0],line:r[1],tier:r[2]-1,base:{},grow:r[4],maxLv:r[5],skills:r[6],res:r[7]||{},img:r[8],rare:!!(r[9]&&r[9].special),wild:!!(r[9]&&r[9].wild),common:!!(r[9]&&r[9].common)};ST.forEach((k,i)=>m.base[k]=r[3][i]);
+// ===== 技の整理 (Ver1.9) =====
+// 複数種族が使い回していた似た技は同系統の「小→中→大」にまとめ、消えた旧キーは SK_ALIAS で新キーに読み替える（MONSTERS行・旧セーブ共通）。
+// 系統(famOf)=種類/属性/対象/状態/回数/能力。段階(tierOf)=威力などの強さ。1種族だけの固有技(OWN<=1)は消さない。
+// 同系統の上位を覚えたら下位は自動で消える(pruneSk)。技を足すだけなら SKILLS に1行足せば系統・段階・定型表示は自動。
+const SK_ALIAS={"honetsukami": "kamitsuki", "kagebashiri": "kamitsuki", "kusaritosshin": "kamitsuki", "kusareya": "dokubari", "kasamawashi": "toge", "yaburebi": "hinotama", "kitsunebi": "hinotama", "doroshibuki": "kusareiki", "tarunami": "yowari", "jushou": "madowashi", "jusomanazashi": "bakashi", "dokuhoushi": "dokugiri"};
+const skK=k=>SK_ALIAS[k]||k;
+const famOf=s=>[s.type,s.el||"",s.all?1:0,s.st||"",s.type=="phys"?(s.hits||1):1,s.stat||"",s.drain?1:0].join("|");
+function tierOf(s){const t=s.type;
+ if(t=="atk"||t=="breath"){const p=s.pow;return p<=16?0:p<=26?1:p<=38?2:3}
+ if(t=="phys"){const e=s.pow*(s.hits||1);return s.all?(e<=0.65?0:e<=0.85?1:2):(e<=1.3?0:e<=1.7?1:e<=2.05?2:3)}
+ if(t=="heal"||t=="healall"){const p=s.pow;return p<=20?0:p<=32?1:2}
+ if(t=="status"){const r=s.rate;return r<=0.33?0:r<=0.5?1:2}
+ if(t=="debuff"){const m=s.mul;return m>0.65?0:m>0.55?1:2}
+ if(t=="buff"){const m=s.mul;return m<1.35?0:m<1.5?1:2}
+ return 0}
+const OWN={};MONSTERS.forEach(r=>[...new Set(r[6].map(skK))].forEach(k=>OWN[k]=(OWN[k]||0)+1));
+const isUniq=k=>(OWN[k]||0)<=1;
+function pruneSk(list){const r=list.filter((k,i)=>{if(isUniq(k))return true;const s=SKILLS[k],f=famOf(s),t=tierOf(s);
+ return !list.some((j,x)=>{if(j==k||!SKILLS[j]||famOf(SKILLS[j])!=f)return false;const u=tierOf(SKILLS[j]);return u>t||(u==t&&(isUniq(j)||x<i))})});return r.length>=Math.min(2,list.length)?r:list}
+function normSk(list){return pruneSk([...new Set((list||[]).map(skK))].filter(k=>SKILLS[k]))}
+function skScore(s){const t=s.type,a=s.all?1.3:1;if(t=="atk"||t=="breath")return s.pow*a;if(t=="phys")return s.pow*(s.hits||1)*14*a;if(t=="heal")return s.pow;if(t=="healall")return s.pow*1.3;if(t=="status")return s.rate*40*a;if(t=="buff"||t=="debuff")return 25;return 10}
+// 定型表示: 例「敵全体／火／威力中／MP10」「味方全体／回復量中／MP8」
+function fmtSk(s,mp){const t=s.type,lab=(t=="status"?["低","中","高"]:["小","中","大","特大"])[tierOf(s)];
+ const tg=t=="heal"?"味方1体":t=="healall"?"味方全体":t=="buff"?(s.all?"味方全体":"自分"):t=="bomb"?"敵全体":s.all?"敵全体":"敵1体",p=[tg];
+ if(t=="atk"||t=="breath")p.push(s.el,"威力"+lab);
+ else if(t=="phys")p.push("物理"+(s.hits>1?"×"+s.hits+"回":""),"威力"+lab+(s.drain?"・吸収":""));
+ else if(t=="heal"||t=="healall")p.push("回復量"+lab);
+ else if(t=="buff")p.push(STN[s.stat]+"アップ"+lab);
+ else if(t=="debuff")p.push(STN[s.stat]+"ダウン"+lab);
+ else if(t=="status")p.push(s.st,"成功率"+lab);
+ else if(t=="bomb")p.push("自爆","威力特大");
+ if(s.st&&t!="status")p.push("＋"+s.st+"("+(s.rate<=0.33?"低":s.rate<=0.5?"中":"高")+")");
+ if(mp)p.push("MP"+s.mp);return p.join("／")}
+const MON=MONSTERS.map((r,id)=>{const m={id,name:r[0],line:r[1],tier:r[2]-1,base:{},grow:r[4],maxLv:r[5],skills:pruneSk([...new Set(r[6].map(skK))]),res:r[7]||{},img:r[8],rare:!!(r[9]&&r[9].special),wild:!!(r[9]&&r[9].wild),common:!!(r[9]&&r[9].common)};ST.forEach((k,i)=>m.base[k]=r[3][i]);
  m.skills.forEach(k=>{if(!SKILLS[k])throw Error("unknown skill "+k)});return m});
 const NORMAL=LINES.map((_,i)=>i);
 const byName=n=>{const m=MON.find(m=>m.name==n);if(!m)throw Error("unknown monster "+n);return m.id};const SPECIAL={};for(const k in SPECIAL_BY_NAME)SPECIAL[k]=byName(SPECIAL_BY_NAME[k]);
@@ -652,7 +673,7 @@ function lineRule(la,lb){const lo=l=>MON.filter(m=>m.line==l&&BREEDABLE(m)).sort
 function reachable(){const got=new Set([...STARTERS.map(byName),...MON.filter(m=>m.wild).map(m=>m.id)]);let ch=1;while(ch){ch=0;const g=[...got];for(const a of g)for(const b of g){if(a==b)continue;const c=crossRule({mid:a},{mid:b});if(!got.has(c)){got.add(c);ch=1}}}return MON.filter(m=>!got.has(m.id)).map(m=>m.name)}
 function art(id,cls){const m=MON[id];return `<img class="sp ${cls||""}" src="${m.img}" alt="${m.name}">`;}
 // save
-let S=null;const KEY="meikutsu_save2";function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(S){S.found=S.found||[];S.foundCross=S.foundCross||[];S.box=S.box||[];S.box.forEach(u=>{if(!S.found.includes(u.mid))S.found.push(u.mid)});S.seen=S.seen||S.found.slice();S.found.forEach(i=>{if(!S.seen.includes(i))S.seen.push(i)})}}
+let S=null;const KEY="meikutsu_save2";function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(S){S.found=S.found||[];S.foundCross=S.foundCross||[];S.box=S.box||[];S.box.forEach(u=>{if(!S.found.includes(u.mid))S.found.push(u.mid)});S.box.forEach(u=>{if(MON[u.mid]){u.sk=normSk(u.sk&&u.sk.length?u.sk:MON[u.mid].skills).slice(0,SKMAX);if(!u.sk.length)u.sk=MON[u.mid].skills.slice()}});S.seen=S.seen||S.found.slice();S.found.forEach(i=>{if(!S.seen.includes(i))S.seen.push(i)})}}
 function save(){if(S)localStorage.setItem(KEY,JSON.stringify(S));}
 function mk(mid,cnt=0,sk,mx){return{uid:Date.now()+Math.random(),mid,lv:1,exp:0,cnt,mx:mx||MON[mid].maxLv,sk:sk||MON[mid].skills.slice()};}
 // 最大Lv: 個体ごと(u.mx)。配合で生まれた子は親2体の配合時Lvの合計。旧セーブの個体は従来式のまま
@@ -694,7 +715,7 @@ function detail(uid,zmid){const u=uid!=null?S.box.find(b=>b.uid==uid):{mid:zmid,
  d.innerHTML=`<div class="dbox"><div class="head">${m.name} <small>${LINES[m.line][0]}系 ★${m.tier+1}</small><br><small class="yel">${acq(m)}</small></div><div class="box">
  <div class="dtop">${art(u.mid,"big")}<div>Lv <b class="red">${u.lv}</b> / ${maxLvU(u)}<br>成長：<b class="yel">${m.grow}</b><br>配合 <span class="red">${u.cnt}</span>回</div></div>
  <table class="dst">${ST.map(k=>`<tr><th>${STN[k]}</th><td>${c[k]}</td><td><div class="bar" style="width:${Math.min(100,c[k]/3)}%"></div></td></tr>`).join("")}</table>
- <p><b class="yel">スキル</b> ${u.sk.length}/${SKMAX}</p><ul class="sklist">${u.sk.map(k=>{const s=SKILLS[k];return `<li><b>${s.name}</b> <small>MP${s.mp}${s.el?" "+s.el:""}</small><br><small>${s.desc}</small></li>`}).join("")}</ul>
+ <p><b class="yel">スキル</b> ${u.sk.length}/${SKMAX}</p><ul class="sklist">${u.sk.map(k=>{const s=SKILLS[k];return `<li><b>${s.name}</b> <small class="gry">${fmtSk(s,1)}</small><br><small>${s.desc}</small></li>`}).join("")}</ul>
  <p><b class="yel">耐性</b> ${Object.entries(m.res).map(([k,v])=>`${k}:<span class="${v=="弱"?"red":"yel"}">${v}</span>`).join(" ")||"とくになし"}</p>
  <button id="dclose" class="blue" onclick="document.getElementById('detail').remove()">閉じる</button></div></div>`;document.body.appendChild(d)}
 function playroom(){if(need())return;const pt=S.party.map(id=>S.box.find(b=>b.uid==id));
@@ -729,7 +750,7 @@ function hit(c,t,dmg,L,el){if(el&&t.res[el]!=null){dmg=Math.round(dmg*RM[t.res[e
  if(t.hp>0&&t.st=="眠り"&&Math.random()<0.5){t.st=null;L.push(`　${t.name}は目を覚ました！`)}return dmg}
 function phys(c,t,pw){return Math.max(1,(c.atk*c.ba/2-t.def*t.bd/4))*(0.85+Math.random()*0.3)*pw}
 function inflict(t,s,L){if(t.hp<=0||t.st)return;if(s.st=="毒"&&t.res["毒"]=="無")return;if(Math.random()<s.rate*(s.st=="毒"&&t.res["毒"]=="耐"?0.5:1)){t.st=s.st;L.push(`　<span class="yel">${t.name}は${s.st=="毒"?"毒におかされた":s.st=="眠り"?"眠ってしまった":s.st=="魅了"?"魅了された":"混乱した"}！</span>`)}}
-function useSkill(c,k,mine,foes,L,tgt){const s=SKILLS[k];c.mp-=s.mp;L.push(`${nmS(c)}は<span class="yel">「${s.name}」</span>を使った！`);
+function useSkill(c,k,mine,foes,L,tgt){const s=SKILLS[k];c.mp-=s.mp;L.push(`${nmS(c)}は<span class="yel">「${s.name}」</span>を使った！<small class="gry">〔${fmtSk(s)}〕</small>`);
  const alive=foes.filter(x=>x.hp>0),ts=s.all?alive:[tgt||alive[rnd(alive.length)]];
  if(s.type=="heal"||s.type=="healall"){(s.type=="healall"?mine.filter(x=>x.hp>0):[tgt]).forEach(t=>{const h=Math.min(t.mhp-t.hp,Math.round(s.pow*(1+c.wis/60)*(0.9+Math.random()*0.2)));t.hp+=h;L.push(`　${t.name}のHPが<span class="grn">${h}回復</span>した！`)});return}
  if(s.type=="buff"){(s.all?mine.filter(x=>x.hp>0):[c]).forEach(t=>{if(s.stat=="def")t.bd=s.mul;else t.ba=s.mul});L.push(`　<span class="yel">${s.all?"味方全体":c.name}の${STN[s.stat]}が上がった！</span>`);c.buffed=1;return}
@@ -742,15 +763,15 @@ function useSkill(c,k,mine,foes,L,tgt){const s=SKILLS[k];c.mp-=s.mp;L.push(`${nm
   else hit(c,t,d,L,s.el);
   if(s.st)inflict(t,s,L)}}
 function act(c,mine,foes,L){const us=c.sk.map(k=>[k,SKILLS[k]]).filter(([k,s])=>s.mp<=c.mp),al=mine.filter(x=>x.hp>0),fo=foes.filter(x=>x.hp>0);
- const f=t=>us.find(([k,s])=>s.type==t);
+ const f=t=>{let b=null;us.forEach(x=>{if(x[1].type==t&&(!b||skScore(x[1])>skScore(b[1])))b=x});return b};
  const low=al.filter(x=>x.hp<x.mhp*0.4).sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0];
  if(f("healall")&&al.filter(x=>x.hp<x.mhp*0.6).length>=2)return useSkill(c,f("healall")[0],mine,foes,L);
  if(low&&f("heal"))return useSkill(c,f("heal")[0],mine,foes,L,low);
  if(low&&f("healall"))return useSkill(c,f("healall")[0],mine,foes,L);
  if(f("bomb")&&c.hp<c.mhp*0.35&&Math.random()<0.6)return useSkill(c,f("bomb")[0],mine,foes,L);
- const stt=f("status");if(stt&&Math.random()<0.35&&fo.some(x=>!x.st))return useSkill(c,stt[0],mine,foes,L,fo.find(x=>!x.st));
+ const sts=us.filter(x=>x[1].type=="status"),stt=sts.length?sts[rnd(sts.length)]:null;if(stt&&Math.random()<0.35&&fo.some(x=>!x.st))return useSkill(c,stt[0],mine,foes,L,fo.find(x=>!x.st));
  const bf=f("buff")||f("debuff");if(bf&&!c.buffed&&Math.random()<0.3){c.buffed=1;return useSkill(c,bf[0],mine,foes,L)}
- const at=us.filter(([k,s])=>["atk","breath","phys"].includes(s.type));if(at.length&&Math.random()<0.55)return useSkill(c,at[rnd(at.length)][0],mine,foes,L);
+ const at=us.filter(([k,s])=>["atk","breath","phys"].includes(s.type));if(at.length&&Math.random()<0.55){at.sort((x,y)=>skScore(y[1])-skScore(x[1]));return useSkill(c,(Math.random()<0.5?at[0]:at[rnd(at.length)])[0],mine,foes,L)}
  const t=fo[rnd(fo.length)];const cr=Math.random()<1/24;L.push(`${nmS(c)}の攻撃！${cr?'<span class="yel">会心の一撃！</span>':''}`);hit(c,t,cr?c.atk*c.ba:phys(c,t,1),L)}
 function battle(al,en,L){for(let turn=1;turn<=20;turn++){const all=[...al,...en].filter(x=>x.hp>0).sort((a,b)=>b.spd-a.spd+rnd(5)-2);
  for(const c of all){if(c.hp<=0)continue;const mine=c.side?en:al,foes=c.side?al:en;if(!foes.some(x=>x.hp>0))break;
@@ -763,15 +784,20 @@ function battle(al,en,L){for(let turn=1;turn<=20;turn++){const all=[...al,...en]
 function recruit(ok){if(S.pend==null)return;const mid=S.pend;S.pend=null;let msg;
  if(ok){const nu=mk(mid);S.box.push(nu);if(!S.found.includes(mid))S.found.push(mid);const p=S.party.length<3;if(p)S.party.push(nu.uid);msg=`<span class="yel">${MON[mid].name}が仲間になった！（${p?"パーティ":"牧場"}へ）</span>`}
  else msg=`<span style="color:#999">${MON[mid].name}を見逃した。</span>`;S.log+="<br>"+msg;save();playroom();}
-const BREED_LV=10;let sel=[],inh=null,bmsg="";function childMx(a,b){return a.lv+b.lv}function inhInfo(){const[a,b]=sel.map(id=>S.box.find(x=>x.uid==id)),c=crossRule(a,b),inn=MON[c].skills,cands=[...new Set([...a.sk,...b.sk])].filter(k=>!inn.includes(k));return{a,b,c,inn,cands,slots:SKMAX-inn.length}}
-function haigo(){if(need())return;let ih='';if(sel.length==2){const I=inhInfo();if(inh==null)inh=I.cands.slice(0,I.slots);ih=`<div class="box" id="inherit"><b class="yel">引き継ぐスキル</b>（あと${I.slots-inh.length}個まで／固有${I.inn.length}個＋引き継ぎ最大${I.slots}個＝最大${SKMAX}個）<br>${I.cands.length?I.cands.map(k=>`<label class="ck"><input type="checkbox" data-k="${k}" ${inh.includes(k)?'checked':''} onchange="tinh('${k}',this)"> ${SKILLS[k].name} <small>MP${SKILLS[k].mp}</small></label>`).join(''):'引き継げるスキルはありません'}</div>`}
+const BREED_LV=10;let sel=[],inh=null,bmsg="";function childMx(a,b){return a.lv+b.lv}function inhInfo(){const[a,b]=sel.map(id=>S.box.find(x=>x.uid==id)),c=crossRule(a,b),inn=MON[c].skills,pool=[...new Set([...a.sk,...b.sk].map(skK))].filter(k=>SKILLS[k]&&!inn.includes(k)),pr=pruneSk([...inn,...pool]);
+ const list=pool.map(k=>{const f=famOf(SKILLS[k]),sm=[...inn,...pool].filter(j=>j!=k&&famOf(SKILLS[j])==f);let mark="新",ref=null;
+  if(!pr.includes(k)){mark="弱い";ref=sm.filter(j=>pr.includes(j)).sort((x,y)=>tierOf(SKILLS[y])-tierOf(SKILLS[x]))[0]}
+  else{const lo=inn.find(j=>famOf(SKILLS[j])==f&&!pr.includes(j));if(lo){mark="上位";ref=lo}}
+  return{k,mark,ref}}).sort((x,y)=>({"上位":0,"新":1,"弱い":2})[x.mark]-({"上位":0,"新":1,"弱い":2})[y.mark]||skScore(SKILLS[y.k])-skScore(SKILLS[x.k]));
+ const cands=list.filter(x=>x.mark!="弱い").map(x=>x.k);return{a,b,c,inn,cands,list,slots:SKMAX-inn.length}}
+function haigo(){if(need())return;let ih='';if(sel.length==2){const I=inhInfo();if(inh==null)inh=I.cands.slice(0,I.slots);const BD={'新':'new','上位':'up','弱い':'wk'};ih=`<div class="box" id="inherit"><b class="yel">引き継ぐスキル</b>（あと${I.slots-inh.length}個選べます／固有${I.inn.length}個＋引き継ぎ最大${I.slots}個＝最大${SKMAX}個）<br><div class="inn"><small class="gry">子が最初から持つ技（固有）</small>${I.inn.map(k=>`<div class="skl"><b>${SKILLS[k].name}</b> <small class="gry">${fmtSk(SKILLS[k],1)}</small></div>`).join('')}</div>${I.list.length?I.list.map(x=>{const q=SKILLS[x.k];return `<label class="ck ckr${x.mark=='弱い'?' wk':''}"><input type="checkbox" data-k="${x.k}" ${inh.includes(x.k)?'checked':''} ${x.mark=='弱い'?'disabled':''} onchange="tinh('${x.k}',this)"><span><b>${q.name}</b><span class="bd ${BD[x.mark]}">${x.mark}</span><br><small class="gry">${fmtSk(q,1)}</small>${x.ref?`<br><small class="gry">${x.mark=='弱い'?'同系統で上：':'置き換える：'}${SKILLS[x.ref].name}</small>`:''}</span></label>`}).join(''):'引き継げるスキルはありません'}</div>`}
  $(`<div class="head">配合所</div><div>2体を選んで掛け合わせます。<span class="red">親は消えます</span>。子はLv1、配合回数＝親の合計+1。<br><span class="yel">親は2体ともLv${BREED_LV}以上</span>が必要。子の最大Lv＝親2体の<b>今のLv</b>の合計（上限なし）。</div>
  <div>${S.box.map(u=>`<div class="card${sel.includes(u.uid)?' sel':''}${u.lv<BREED_LV?' lowlv':''}" data-uid="${u.uid}" onclick="tg(${u.uid})">${art(u.mid)}<br>${nm(u)}<br>Lv${u.lv} <span class="red">${u.cnt}回</span>${u.lv<BREED_LV?'<br><small class="red">Lv10から配合可</small>':''}</div>`).join("")}</div>
  <div class="box" id="pre">${bmsg?`<div class="red" id="bmsg">${bmsg}</div>`:''}${sel.length==2?(()=>{const[a,b]=sel.map(id=>S.box.find(x=>x.uid==id)),c=crossRule(a,b);return `${nm(a)} × ${nm(b)} → <span class="yel">${S.found.includes(c)?MON[c].name:'？？？'}</span><br>生まれる子の最大Lv：<b class="red" id="childmx">${childMx(a,b)}</b>（Lv${a.lv}＋Lv${b.lv}）`})():'親を2体選んでください'}</div>
  ${ih}<button id="breed" onclick="breed()" ${sel.length==2&&S.box.length>=2?'':'disabled'}>配合する</button><div id="bres"></div>`)}
 function tg(id){const u=S.box.find(x=>x.uid==id);bmsg="";if(u&&u.lv<BREED_LV&&!sel.includes(id)){bmsg=`${nm(u)}はLv${u.lv}です。Lv${BREED_LV}から配合できます`;haigo();return}sel=sel.includes(id)?sel.filter(x=>x!=id):[...sel,id].slice(-2);inh=null;haigo()}
 function tinh(k,el){const I=inhInfo();if(el.checked){if(inh.length>=I.slots){el.checked=false;return alert(`引き継げるのは${I.slots}個までです`)}inh.push(k)}else inh=inh.filter(x=>x!=k);haigo()}
-function breed(){if(sel.length!=2)return;const P=sel.map(id=>S.box.find(x=>x.uid==id));if(P.some(u=>!u||u.lv<BREED_LV)){bmsg=`Lv${BREED_LV}から配合できます`;sel=sel.filter(id=>{const u=S.box.find(x=>x.uid==id);return u&&u.lv>=BREED_LV});haigo();return}bmsg="";const I=inhInfo(),{a,b,c}=I,ch=mk(c,a.cnt+b.cnt+1,[...I.inn,...(inh||[]).filter(k=>I.cands.includes(k))].slice(0,SKMAX),childMx(a,b));inh=null;
+function breed(){if(sel.length!=2)return;const P=sel.map(id=>S.box.find(x=>x.uid==id));if(P.some(u=>!u||u.lv<BREED_LV)){bmsg=`Lv${BREED_LV}から配合できます`;sel=sel.filter(id=>{const u=S.box.find(x=>x.uid==id);return u&&u.lv>=BREED_LV});haigo();return}bmsg="";const I=inhInfo(),{a,b,c}=I,ch=mk(c,a.cnt+b.cnt+1,pruneSk([...I.inn,...(inh||[]).filter(k=>I.cands.includes(k))]).slice(0,SKMAX),childMx(a,b));inh=null;
  S.box=S.box.filter(x=>x!=a&&x!=b);const wasP=S.party.includes(a.uid)||S.party.includes(b.uid);S.party=S.party.filter(x=>x!=a.uid&&x!=b.uid);
  S.box.push(ch);if(wasP||!S.party.length)S.party.push(ch.uid);if(!S.found.includes(c))S.found.push(c);
  const k=MON[a.mid].name+"+"+MON[b.mid].name;if(!S.foundCross.includes(k))S.foundCross.push(k);sel=[];save();haigo();
@@ -797,7 +823,7 @@ function zkh(){const G=S?S.found:[],V=S?(S.seen||[]):[],n=G.length,ms=MON.filter
 function zkDetail(id){const m=MON[id];if(!S||!S.found.includes(id))return;const ST2={hp:"HP",mp:"MP",atk:"攻",def:"守",spd:"速",wis:"賢"};
  const b=ST.map(k=>[k,m.base[k]/(k=="hp"?3:k=="mp"?1.5:1)]),mx=Math.max(...b.map(x=>x[1])),top=b.slice().sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>ST2[x[0]]||x[0]);
  const bars=ST.map((k,i)=>`<div class="zkst"><span>${ST2[k]||k}</span><i style="width:${Math.round(b[i][1]/mx*100)}%"></i><small>${m.base[k]}</small></div>`).join("");
- const sk=m.skills.map(k=>SKILLS[k]?`<li><b>${SKILLS[k].name}</b> <small>MP${SKILLS[k].mp}</small><br><small>${SKILLS[k].desc||""}</small></li>`:"").join("");
+ const sk=m.skills.map(k=>SKILLS[k]?`<li><b>${SKILLS[k].name}</b><br><small class="gry">${fmtSk(SKILLS[k],1)}</small><br><small>${SKILLS[k].desc||""}</small></li>`:"").join("");
  const sp=Object.keys(SPECIAL).filter(k=>SPECIAL[k]==id).map(k=>{const[a,c]=k.split("+"),d=S.foundCross.some(x=>x==k||x==c+"+"+a);return d?`<li>${a} × ${c}</li>`:'<li class="red">？？？ × ？？？（未発見のレシピ）</li>'}).join("");
  const mixes=[];if(!m.rare&&!m.wild)LINES.forEach((_,i)=>LINES.forEach((_,j)=>{if(mixLine(i,j)==m.line&&mixes.length<3&&!mixes.includes(i+"×"+j))mixes.push(i+"×"+j)}));
  const res=Object.entries(m.res).map(([e,v])=>`${e}:${v}`).join(" ")||"なし";
@@ -807,7 +833,7 @@ function zkDetail(id){const m=MON[id];if(!S||!S.found.includes(id))return;const 
  <p class="yel">スキル</p><ul class="splist">${sk}</ul>
  <p class="yel">配合のヒント</p><ul class="splist">${m.rare?sp:m.wild?'<li>野生でのみ仲間になる。出現階を探索しよう。</li>':`<li>${LINES[m.line][0]}系の子が生まれる組み合わせ（例）：${mixes.map(x=>x.split("×").map(i=>LINES[i][0]).join("×")).join("、")}</li><li>親の★が高いほど高ランクの子が生まれやすい。</li>`}${!m.rare&&sp?sp:""}</ul>
  <button class="blue" onclick="document.getElementById('detail').remove()">閉じる</button></div></div>`;document.body.appendChild(d)}
-function manual(){$(`<div class="head">PLAYMANUAL</div><div class="box">1. <span class="yel">NEWGAME</span>で名前を決め、相棒を1体もらいます。<br>2. <span class="yel">PLAYROOM</span>で地下を1階ずつ探索。戦闘は自動です。探索は<span class="red">15秒</span>に1回。<br>3. モンスターはHP・MP・攻撃力・守備力・素早さ・賢さの6能力と、成長タイプ（早熟/普通/晩成）、最大Lv、スキルを持ちます。戦闘ではMPを使ってスキルを自動で使い分けます（毒・眠り・混乱あり）。モンスターをタップすると詳細が見られます。<br>3b. 勝つと経験値とゴールド。ときどき敵が仲間になります（パーティは3体まで、残りは牧場）。<br>4. 負けると<span class="red">2階</span>戻されます。<br>5. <span class="yel">配合所</span>で2体を掛け合わせると新しいモンスターが誕生。子の系統は「血統」（1体目）の系統。親は2体とも<span class="red">Lv10以上</span>が必要で、子の最大Lvは<span class="yel">親2体の配合時のLvの合計</span>になります（最大Lv・能力に上限なし）。配合回数が多いほど強く育ちます。<br>6. 特定の組み合わせでは特殊配合が起こります。<span class="yel">配合表</span>で確認しよう。</div>`)}
+function manual(){$(`<div class="head">PLAYMANUAL</div><div class="box">1. <span class="yel">NEWGAME</span>で名前を決め、相棒を1体もらいます。<br>2. <span class="yel">PLAYROOM</span>で地下を1階ずつ探索。戦闘は自動です。探索は<span class="red">15秒</span>に1回。<br>3. モンスターはHP・MP・攻撃力・守備力・素早さ・賢さの6能力と、成長タイプ（早熟/普通/晩成）、最大Lv、スキルを持ちます。戦闘ではMPを使ってスキルを自動で使い分けます（毒・眠り・混乱あり）。モンスターをタップすると詳細が見られます。<br>3b. 勝つと経験値とゴールド。ときどき敵が仲間になります（パーティは3体まで、残りは牧場）。<br>4. 負けると<span class="red">2階</span>戻されます。<br>5. <span class="yel">配合所</span>で2体を掛け合わせると新しいモンスターが誕生。子の系統は「血統」（1体目）の系統。親は2体とも<span class="red">Lv10以上</span>が必要で、子の最大Lvは<span class="yel">親2体の配合時のLvの合計</span>になります（最大Lv・能力に上限なし）。配合回数が多いほど強く育ちます。<br>6. 特定の組み合わせでは特殊配合が起こります。<span class="yel">配合表</span>で確認しよう。<br>7. 技は「対象／属性／威力／MP」の定型表示。配合で同系統の<span class="yel">上位</span>の技を引き継ぐと下位は自動で消えます（固有の技は消えません）。技は最大6個。</div>`)}
 function route(){clearTimeout(timer);load();const h=location.hash.slice(1)||"top";
  const inG=!!S&&!["top","new"].includes(h);document.body.classList.toggle("ingame",inG);
  document.getElementById("back").innerHTML=inG&&["haigohyo","zukanhyo","bbs","manual","haigo","admin"].includes(h)?`<button id="backpr" class="blue" onclick="location.hash='playroom'">◀ PLAYROOMに戻る</button>`:"";
